@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { En } from "@/components/ui/En";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { PathCard } from "@/components/ui/PathCard";
+import { CourseExplorer, type ExplorerCourse } from "@/components/courses/CourseExplorer";
+import { Star8 } from "@/components/ui/Star8";
 import type { Locale } from "@/i18n/routing";
 import { getCourses } from "@/lib/courses";
 
@@ -16,34 +16,37 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CoursesPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("common");
+  const t = await getTranslations("catalog");
   const courses = await getCourses();
 
+  // Only plain, serializable fields go to the client component.
+  const items: ExplorerCourse[] = courses.map((c) => ({
+    id: c.id,
+    key: c.key,
+    slug: c.slug,
+    title: c.title,
+    summary: c.summary,
+    emoji: c.emoji,
+    color: c.color,
+    moduleTitles: c.modules.map((m) => m.title),
+    readyModules: c.readyModules,
+  }));
+
   return (
-    <div className="mx-auto max-w-[980px] px-4.5 py-8.5">
-      <h1 className="mb-1 text-[30px] font-extrabold text-ink">{t("allCourses")}</h1>
-      <p className="mb-4">🧭 {t("anywhereNote")}</p>
-      <div className="grid gap-3.5">
-        {courses.map((c) => (
-          <PathCard key={c.id} href={`/courses/${c.slug}`} color={c.color} courseSlug={c.slug} showSelected>
-            <div className="flex flex-wrap items-center gap-3.5">
-              <div className="text-[32px]" aria-hidden="true">
-                {c.emoji}
-              </div>
-              <div className="min-w-[200px] flex-1">
-                <En as="h2" className="text-lg font-extrabold text-ink">
-                  {c.title}
-                </En>
-                <En as="p" className="mt-1 text-sm">
-                  {c.modules.map((m) => m.title).join(" · ")}
-                </En>
-              </div>
-              <span className="inline-flex items-center rounded-xl bg-course px-4 py-2.5 text-[15px] font-bold text-white">
-                {t("start")}
-              </span>
-            </div>
-          </PathCard>
-        ))}
+    <div className="bg-dots">
+      <div className="mx-auto max-w-6xl px-4.5 pt-12 pb-16">
+        <header className="mx-auto mb-8 max-w-2xl text-center">
+          <p className="inline-flex items-center gap-2 text-[13px] font-extrabold tracking-[0.18em] text-lapis uppercase">
+            <Star8 size={14} />
+            {t("eyebrow")}
+          </p>
+          <h1 className="mt-3 text-[clamp(30px,5.5vw,48px)] leading-[1.1] font-extrabold text-ink">
+            {t("title")}
+          </h1>
+          <p className="mt-4 text-[17px] leading-relaxed">{t("sub")}</p>
+        </header>
+
+        <CourseExplorer courses={items} />
       </div>
     </div>
   );

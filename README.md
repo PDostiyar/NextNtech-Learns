@@ -159,14 +159,14 @@ It stops after ~30 min idle and is deleted after 30 days; use staging as the rea
 
 ## 7. How the application works
 
-| Page        | URL (also `/fa/…`, `/ps/…`)                  | What it does                                      |
-| ----------- | -------------------------------------------- | ------------------------------------------------- |
-| Home        | `/en`                                        | Hero, course grid, how lessons work               |
-| Courses     | `/en/courses`                                | All six courses; last-opened one marked ✓         |
-| Course      | `/en/courses/[course]`                       | Its modules; ready ones link to the lesson        |
-| Lesson      | `/en/courses/[course]/[lesson]`              | Text, diagrams, code (playground/quiz in Phase 2) |
-| About       | `/en/about`                                  | Mission + invite button                           |
-| Placeholder | `/en/dashboard`, `/en/login`, `/en/register` | Until Phases 3–4                                  |
+| Page        | URL (also `/fa/…`, `/ps/…`)                  | What it does                                                        |
+| ----------- | -------------------------------------------- | ------------------------------------------------------------------- |
+| Home        | `/en`                                        | Hero, course grid, how lessons work                                 |
+| Courses     | `/en/courses`                                | Catalog: live search + path chips, course cards; last-opened marked |
+| Course      | `/en/courses/[course]`                       | Its modules; ready ones link to the lesson                          |
+| Lesson      | `/en/courses/[course]/[lesson]`              | Text, diagrams, code (playground/quiz in Phase 2)                   |
+| About       | `/en/about`                                  | Mission + invite button                                             |
+| Placeholder | `/en/dashboard`, `/en/login`, `/en/register` | Until Phases 3–4                                                    |
 
 - **Main flows:** pick any course in any order → read a lesson; switch language (keeps the
   page, flips to RTL); invite a friend (share dialog per network).
@@ -182,8 +182,11 @@ It stops after ~30 min idle and is deleted after 30 days; use staging as the rea
 - **Layout:** mobile-first (works at 375px); rounded 12–16px corners; logical CSS only
   (`ms-`/`ps-`/`start-`/`border-s-`) so RTL mirrors; code stays LTR; English DB text uses
   `<En as="p">` (or inline `<En>`) on RTL pages.
-- **On every page:** sticky nav (logo, Courses, My Progress, About, EN/دری/پښتو, Sign in)
-  and footer.
+- **Effects:** course cards lift, tint in their color and tilt the emoji on hover; course covers are
+  the course color with a dot grid and a faint Star8 (no photos); text on light course colors
+  switches to ink for contrast.
+- **On every page:** sticky nav (logo, pill links with a saffron active dot, EN/دری/پښتو, Sign in) that
+  turns frosted on scroll, with a saffron reading-progress line; and the footer.
 - **Design sources:** tokens in [`app/globals.css`](app/globals.css); approved design
   [`docs/nextntech-demo-v3-1.jsx`](docs/nextntech-demo-v3-1.jsx).
 
@@ -192,7 +195,8 @@ It stops after ~30 min idle and is deleted after 30 days; use staging as the rea
 ```text
 app/[locale]/        pages (layout, home, courses, course, lesson, about, placeholders, 404)
 app/globals.css      design tokens + course-color utilities
-components/ui/       Star8, Logo, Button, Card, PathCard, CodeBox, En
+components/ui/       Star8, Logo, Button, Card, PathCard, CodeBox, En, icons
+components/courses/  CourseExplorer (catalog search, chips, course cards)
 components/layout/   Nav + language switcher, Footer, ShareButton, ComingSoon
 components/lesson/   lesson block renderer
 components/visuals/  WebTrio, TagAnatomy, BoxModel, ClientServer, TableVisual

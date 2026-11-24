@@ -92,5 +92,33 @@
   "notFound": {
     "title": "This page wandered off 🧭",
     "body": "We couldn't find that page. Pick a course and keep learning!"
+  },
+  "catalog": {
+    "eyebrow": "Six free paths · start anywhere",
+    "title": "Find the thing you want to build next.",
+    "sub": "Search every course by topic or skill. Each one is free, open in any order, and works on your phone.",
+    "searchLabel": "Search courses",
+    "searchPlaceholder": "Search courses or skills — try “Python” or “SQL”",
+    "filterLabel": "Filter by path",
+    "all": "All",
+    "anywhere": "No required order",
+    "showing": "Showing {shown} of {total} courses",
+    "emptyTitle": "No course matches that yet",
+    "emptyBody": "Try another word, or clear the filters to see every path.",
+    "clear": "Clear filters",
+    "free": "Free forever",
+    "modulesReady": "{ready} of {total} modules ready",
+    "lastOpened": "Last opened",
+    "cost": "Cost",
+    "freeValue": "Free",
+    "forever": "/ forever",
+    "paths": {
+      "frontend": "Front-End",
+      "backend": "Back-End",
+      "fullstack": "Full-Stack",
+      "python": "Python",
+      "mobile": "Mobile",
+      "career": "Careers"
+    }
   }
 }
