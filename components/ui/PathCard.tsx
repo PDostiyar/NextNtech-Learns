@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { courseStyle } from "@/lib/course-style";
 import { Link } from "@/i18n/navigation";
 import { cn } from "./cn";
 
@@ -31,7 +32,7 @@ export function PathCard({ href, color, courseSlug, showSelected = false, childr
   return (
     <Link
       href={href}
-      style={{ "--course": color } as CSSProperties}
+      style={courseStyle(color)}
       className={cn(
         "relative block rounded-2xl border-2 border-t-[5px] border-t-course p-5 transition duration-150",
         "hover:-translate-y-[3px] hover:border-course hover:shadow-course",
@@ -40,7 +41,7 @@ export function PathCard({ href, color, courseSlug, showSelected = false, childr
       aria-current={selected ? "true" : undefined}
     >
       {selected && (
-        <span className="absolute end-3 top-2.5 rounded-full bg-course px-2.5 py-0.5 text-xs font-extrabold text-white">
+        <span className="absolute end-3 top-2.5 rounded-full bg-course-solid px-2.5 py-0.5 text-xs font-extrabold text-on-course">
           ✓
         </span>
       )}

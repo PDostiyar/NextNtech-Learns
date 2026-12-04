@@ -120,7 +120,7 @@ function LanguageSwitcher({ label }: { label: string }) {
           onClick={() => change(l)}
           aria-pressed={locale === l}
           className={cn(
-            "rounded-lg px-2 py-1 text-[13px] font-extrabold whitespace-nowrap transition-colors sm:px-2.5",
+            "min-h-9 min-w-9 rounded-lg px-2 py-1.5 text-[13px] font-extrabold whitespace-nowrap transition-colors sm:px-2.5",
             locale === l ? "bg-saffron text-ink" : "bg-white/10 text-white hover:bg-white/20",
           )}
         >

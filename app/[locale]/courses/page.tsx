@@ -4,13 +4,20 @@ import { CourseExplorer, type ExplorerCourse } from "@/components/courses/Course
 import { Star8 } from "@/components/ui/Star8";
 import type { Locale } from "@/i18n/routing";
 import { getCourses } from "@/lib/courses";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "common" });
-  return { title: t("allCourses") };
+  const tc = await getTranslations({ locale, namespace: "catalog" });
+  return pageMetadata({
+    locale,
+    path: "/courses",
+    title: t("allCourses"),
+    description: tc("metaDescription"),
+  });
 }
 
 export default async function CoursesPage({ params }: Props) {

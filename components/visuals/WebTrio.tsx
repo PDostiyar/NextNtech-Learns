@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 /** HTML = skeleton, CSS = clothes, JS = muscles */
 const ITEMS = [
   {
@@ -23,16 +25,14 @@ export function WebTrio() {
       {ITEMS.map((i) => (
         <div
           key={i.name}
-          className="rounded-[14px] border-2 bg-white p-3.5 text-center"
-          style={{ borderColor: i.color }}
+          className="rounded-[14px] border-2 border-course bg-white p-3.5 text-center"
+          style={{ "--course": i.color } as CSSProperties}
         >
           <div className="text-[34px]" aria-hidden="true">
             {i.emoji}
           </div>
           <div className="font-extrabold text-ink">{i.name}</div>
-          <div className="text-[13px] font-bold" style={{ color: i.color }}>
-            {i.role}
-          </div>
+          <div className="text-[13px] font-bold text-course-strong">{i.role}</div>
           <div className="mt-1 text-xs text-body">{i.desc}</div>
         </div>
       ))}

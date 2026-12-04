@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { prisma } from "./db";
 import { parseLessonBody, parsePlayground } from "./lesson-blocks";
 
@@ -9,7 +10,8 @@ import { parseLessonBody, parsePlayground } from "./lesson-blocks";
 
 export type CourseSummary = Awaited<ReturnType<typeof getCourses>>[number];
 
-export async function getCourses() {
+/** All published courses. Cached per request, so the footer and page share one query. */
+export const getCourses = cache(async function getCourses() {
   const courses = await prisma.course.findMany({
     where: { published: true },
     orderBy: { order: "asc" },
@@ -34,9 +36,28 @@ export async function getCourses() {
     ...c,
     readyModules: c.modules.filter((m) => m._count.lessons > 0).length,
   }));
-}
+});
 
-export async function getCourse(slug: string) {
+/** Real counts for the home page (never invented). */
+export const getSiteStats = cache(async function getSiteStats() {
+  const [courses, modules, lessons] = await Promise.all([
+    prisma.course.count({ where: { published: true } }),
+    prisma.module.count({ where: { course: { published: true } } }),
+    prisma.lesson.count({ where: { published: true, module: { course: { published: true } } } }),
+  ]);
+  return { courses, modules, lessons };
+});
+
+/** The first published lesson of a course, in module order (the "start here" link). */
+export const getFirstLesson = cache(async function getFirstLesson(courseSlug: string) {
+  return prisma.lesson.findFirst({
+    where: { published: true, module: { course: { slug: courseSlug, published: true } } },
+    orderBy: [{ module: { order: "asc" } }, { order: "asc" }],
+    select: { slug: true, title: true },
+  });
+});
+
+export const getCourse = cache(async function getCourse(slug: string) {
   const course = await prisma.course.findFirst({
     where: { slug, published: true },
     select: {
@@ -63,9 +84,9 @@ export async function getCourse(slug: string) {
     },
   });
   return course;
-}
+});
 
-export async function getLesson(courseSlug: string, lessonSlug: string) {
+export const getLesson = cache(async function getLesson(courseSlug: string, lessonSlug: string) {
   const lesson = await prisma.lesson.findFirst({
     where: { slug: lessonSlug, published: true, module: { course: { slug: courseSlug, published: true } } },
     select: {
@@ -92,4 +113,13 @@ export async function getLesson(courseSlug: string, lessonSlug: string) {
     body: parseLessonBody(lesson.body),
     playground: parsePlayground(lesson.playground),
   };
-}
+});
+
+/** All published lessons of a course in reading order (for previous/next navigation and the sitemap). */
+export const getCourseLessons = cache(async function getCourseLessons(courseSlug: string) {
+  return prisma.lesson.findMany({
+    where: { published: true, module: { course: { slug: courseSlug, published: true } } },
+    orderBy: [{ module: { order: "asc" } }, { order: "asc" }],
+    select: { slug: true, title: true, updatedAt: true },
+  });
+});

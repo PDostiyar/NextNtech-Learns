@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/icons";
 import { LAST_COURSE_KEY } from "@/components/ui/PathCard";
 import { Star8 } from "@/components/ui/Star8";
+import { courseStyle } from "@/lib/course-style";
 
 export type ExplorerCourse = {
   id: string;
@@ -31,17 +32,6 @@ export type ExplorerCourse = {
 const PATH_KEYS = ["frontend", "backend", "fullstack", "python", "mobile", "career"] as const;
 type PathKey = (typeof PATH_KEYS)[number];
 const isPathKey = (k: string): k is PathKey => (PATH_KEYS as readonly string[]).includes(k);
-
-/** Ink text on light course colors (turquoise, saffron), white on dark ones — keeps WCAG AA contrast. */
-function textOn(hex: string) {
-  const n = parseInt(hex.replace("#", ""), 16);
-  const lin = (c: number) => {
-    const v = c / 255;
-    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  };
-  const L = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
-  return L > 0.3 ? "var(--color-ink)" : "#fff";
-}
 
 /** Course catalog: live search + path chips + course cards. */
 export function CourseExplorer({ courses }: { courses: ExplorerCourse[] }) {
@@ -91,7 +81,7 @@ export function CourseExplorer({ courses }: { courses: ExplorerCourse[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("searchPlaceholder")}
-            className="w-full rounded-xl border border-line bg-paper/60 py-3.5 ps-12 pe-4 text-[15px] text-ink placeholder:text-muted focus:border-lapis-soft focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border border-line bg-paper/60 py-3.5 ps-12 pe-4 text-[15px] text-ink placeholder:text-body/70 focus:border-lapis-soft focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -187,7 +177,7 @@ function CourseCard({ course: c, isLastOpened }: { course: ExplorerCourse; isLas
     <Link
       href={`/courses/${c.slug}`}
       aria-current={isLastOpened ? "true" : undefined}
-      style={{ "--course": c.color, "--on-course": textOn(c.color) } as CSSProperties}
+      style={courseStyle(c.color)}
       className={cn(
         "group grid overflow-hidden rounded-[18px] border bg-white transition duration-200 md:grid-cols-[minmax(220px,2fr)_3fr]",
         "hover:-translate-y-1 hover:border-course hover:shadow-course focus-visible:border-course",
@@ -228,7 +218,10 @@ function CourseCard({ course: c, isLastOpened }: { course: ExplorerCourse; isLas
           )}
         </div>
 
-        <En as="h2" className="text-xl font-extrabold text-ink transition-colors group-hover:text-course">
+        <En
+          as="h2"
+          className="text-xl font-extrabold text-ink transition-colors group-hover:text-course-strong"
+        >
           {c.title}
         </En>
         <En as="p" className="mt-2 text-[15px] leading-relaxed">
@@ -249,7 +242,7 @@ function CourseCard({ course: c, isLastOpened }: { course: ExplorerCourse; isLas
           </div>
           <span
             aria-hidden="true"
-            className="grid size-11 place-items-center rounded-xl bg-course text-[var(--on-course)] shadow-sm transition-transform duration-200 group-hover:translate-x-0.5 group-hover:scale-105 rtl:group-hover:-translate-x-0.5"
+            className="grid size-11 place-items-center rounded-xl bg-course-solid text-on-course shadow-sm transition-transform duration-200 group-hover:translate-x-0.5 group-hover:scale-105 rtl:group-hover:-translate-x-0.5"
           >
             <ArrowForwardIcon size={20} />
           </span>

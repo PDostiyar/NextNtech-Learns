@@ -159,19 +159,24 @@ It stops after ~30 min idle and is deleted after 30 days; use staging as the rea
 
 ## 7. How the application works
 
-| Page        | URL (also `/fa/…`, `/ps/…`)                  | What it does                                                        |
-| ----------- | -------------------------------------------- | ------------------------------------------------------------------- |
-| Home        | `/en`                                        | Hero, course grid, how lessons work                                 |
-| Courses     | `/en/courses`                                | Catalog: live search + path chips, course cards; last-opened marked |
-| Course      | `/en/courses/[course]`                       | Its modules; ready ones link to the lesson                          |
-| Lesson      | `/en/courses/[course]/[lesson]`              | Text, diagrams, code (playground/quiz in Phase 2)                   |
-| About       | `/en/about`                                  | Mission + invite button                                             |
-| Placeholder | `/en/dashboard`, `/en/login`, `/en/register` | Until Phases 3–4                                                    |
+| Page        | URL (also `/fa/…`, `/ps/…`)                  | What it does                                                         |
+| ----------- | -------------------------------------------- | -------------------------------------------------------------------- |
+| Home        | `/en`                                        | Hero, real stats, quick start, course grid, steps, parents, CTA      |
+| Courses     | `/en/courses`                                | Catalog: live search + path chips, course cards; last-opened marked  |
+| Course      | `/en/courses/[course]`                       | Colored hero, facts, "start first lesson", modules with lesson links |
+| Lesson      | `/en/courses/[course]/[lesson]`              | Text, diagrams, code, read time, previous/next (quiz in Phase 2)     |
+| About       | `/en/about`                                  | Mission, promise, contribute, invite                                 |
+| Placeholder | `/en/dashboard`, `/en/login`, `/en/register` | Until Phases 3–4                                                     |
 
 - **Main flows:** pick any course in any order → read a lesson; switch language (keeps the
   page, flips to RTL); invite a friend (share dialog per network).
 - **Data flow:** `content/*.ts` → `prisma db seed` → PostgreSQL → `lib/courses.ts` →
-  server-rendered pages. UI text from `messages/*.json`; missing fa/ps keys fall back to English.
+  server-rendered pages, cached for 5 minutes (ISR; the build needs no database). UI text from
+  `messages/*.json`; missing fa/ps keys fall back to English.
+- **SEO and sharing:** `lib/seo.ts` gives every page a description, canonical + hreflang links
+  and Open Graph tags; `app/sitemap.ts`, `app/robots.ts`, `app/manifest.ts`, generated icons
+  (`app/icon.tsx`) and share images (`opengraph-image.tsx`, per course in its color);
+  JSON-LD for the organization, courses, lessons and breadcrumbs. Account pages are `noindex`.
 
 ## 8. Pages, sections and design
 
@@ -184,7 +189,8 @@ It stops after ~30 min idle and is deleted after 30 days; use staging as the rea
   `<En as="p">` (or inline `<En>`) on RTL pages.
 - **Effects:** course cards lift, tint in their color and tilt the emoji on hover; course covers are
   the course color with a dot grid and a faint Star8 (no photos); text on light course colors
-  switches to ink for contrast.
+  switches to ink for contrast. `courseStyle()` (`lib/course-style.ts`) sets the course color plus
+  a darkened button fill where needed, so every text/background pair meets WCAG AA (tested).
 - **On every page:** sticky nav (logo, pill links with a saffron active dot, EN/دری/پښتو, Sign in) that
   turns frosted on scroll, with a saffron reading-progress line; and the footer.
 - **Design sources:** tokens in [`app/globals.css`](app/globals.css); approved design
@@ -194,15 +200,18 @@ It stops after ~30 min idle and is deleted after 30 days; use staging as the rea
 
 ```text
 app/[locale]/        pages (layout, home, courses, course, lesson, about, placeholders, 404)
+app/*.ts(x)          sitemap, robots, manifest, icon, apple-icon
 app/globals.css      design tokens + course-color utilities
 components/ui/       Star8, Logo, Button, Card, PathCard, CodeBox, En, icons
 components/courses/  CourseExplorer (catalog search, chips, course cards)
-components/layout/   Nav + language switcher, Footer, ShareButton, ComingSoon
+components/layout/   Nav + language switcher, Footer, Breadcrumbs, ShareButton, ComingSoon
+components/seo/      JsonLd, share-image artwork (OgCard)
 components/lesson/   lesson block renderer
 components/visuals/  WebTrio, TagAnatomy, BoxModel, ClientServer, TableVisual
 content/             curriculum.ts (courses/modules), lessons.ts (14 lessons)
 i18n/                locales, RTL, navigation, message loading
-lib/                 db.ts, courses.ts (queries), lesson-blocks.ts (schema), inline.ts
+lib/                 db.ts, courses.ts (queries), lesson-blocks.ts (schema), inline.ts,
+                     seo.ts (metadata), course-style.ts (accessible course colors)
 messages/            en.json, fa.json, ps.json
 prisma/              schema.prisma, migrations/, seed.ts
 tests/               Vitest unit tests
@@ -254,6 +263,7 @@ Before merging `staging` → `main`:
 - [ ] Home, Courses, a course, a lesson and About work in en, fa and ps (RTL correct)
 - [ ] Phone width (375px): nothing cut off, no sideways scrolling
 - [ ] Language switcher and "Invite a friend" work
+- [ ] `/sitemap.xml` and a share preview (Open Graph image) show the stage URL
 - [ ] README updated; `home.jpg` retaken if the homepage changed
 - [ ] Migrations: backup taken, ran cleanly on staging
 
@@ -265,6 +275,6 @@ Before merging `staging` → `main`:
   accounts open.
 - **Known limitations:** lessons have no playground, video, audio or quiz yet (Phase 2); no
   accounts yet; lesson content is English only; Dari/Pashto UI strings beyond the original
-  demo need a native-speaker review; no dark mode; pages read from the database on every
-  request.
+  demo need a native-speaker review; no dark mode; content edits appear within 5 minutes
+  (page cache).
 - **License:** code under [MIT](LICENSE) © 2026 Pervaiz Dostiyar.

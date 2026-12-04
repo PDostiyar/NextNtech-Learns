@@ -91,3 +91,17 @@ export function lessonPlainText(body: LessonBody): string {
     .filter(Boolean)
     .join("\n\n");
 }
+
+/** Estimated reading time in whole minutes (≥ 1). Kids read slower: 130 words/min, plus 20 s per visual or code example. */
+export function readMinutes(body: LessonBody): number {
+  let words = 0;
+  let extras = 0;
+  for (const b of body) {
+    if (b.type === "paragraph" || b.type === "heading" || b.type === "callout") {
+      words += b.text.split(/\s+/).filter(Boolean).length;
+    } else {
+      extras += 1;
+    }
+  }
+  return Math.max(1, Math.round(words / 130 + extras / 3));
+}
