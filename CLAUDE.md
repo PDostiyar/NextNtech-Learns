@@ -6,7 +6,7 @@
 
 ```text
 Project name:        NextNTech.org
-GitHub repo:         PDostiyar/NextNtech  (PUBLIC — never commit secrets, server paths,
+GitHub repo:         PDostiyar/NextNtech-Learns  (PUBLIC — never commit secrets, server paths,
                      usernames, emails or internal hostnames)
 Project type:        Next.js/Node.js
 Tech stack:          Next.js 15 + React 19 + TypeScript + Tailwind CSS v4 + Prisma 6 + next-intl
@@ -22,8 +22,9 @@ Later phases:        AUTH_SECRET, AUTH_GOOGLE_ID, AUTH_GOOGLE_SECRET, AUTH_FACEB
                      AUTH_MICROSOFT_ENTRA_ID_ISSUER, RESEND_API_KEY, BLOB_READ_WRITE_TOKEN
 ```
 
-**Repo notes:** the working branch is **`staging`** (the default branch; renamed from `stage`
-on 2026-09-29). The staging site is `stage.nextntech.org`. Unlike the workflow's default,
+**Repo notes:** the repo was renamed from `PDostiyar/NextNtech` to `PDostiyar/NextNtech-Learns`
+(2026-12). The working branch is **`staging`** (the default branch). The staging site is
+`stage.nextntech.org`. Unlike the workflow's default,
 this repo is **public** and open to community contributions (see CONTRIBUTING.md).
 
 ## Mission
@@ -43,7 +44,7 @@ Principle: no payment, subscription, or paywall ever stands between a learner an
 Where this CLAUDE.md and the docs disagree, THIS FILE WINS (it contains later decisions).
 
 ## Repository & branching
-- GitHub repo already exists: PDostiyar/NextNtech. Do not create a new repo; push to it.
+- GitHub repo already exists: PDostiyar/NextNtech-Learns. Do not create a new repo; push to it.
 - `staging` is the integration branch: all work (yours and community contributions) is
   branched from `staging` and merged back via pull request into `staging`.
 - `main` is production and protected. It only receives release pull requests from

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lessonBody, lessonPlainText, parsePlayground } from "@/lib/lesson-blocks";
+import { lessonBody, lessonPlainText, parsePlayground, readMinutes } from "@/lib/lesson-blocks";
 
 describe("lesson blocks", () => {
   it("accepts every block type", () => {
@@ -33,5 +33,23 @@ describe("lesson blocks", () => {
     expect(parsePlayground(null)).toBeNull();
     expect(parsePlayground({ type: "sql", title: "t", hint: "h" })?.type).toBe("sql");
     expect(() => parsePlayground({ type: "ruby", title: "t", hint: "h" })).toThrow();
+  });
+});
+
+describe("readMinutes", () => {
+  it("is at least one minute", () => {
+    expect(readMinutes([{ type: "paragraph", text: "Hi" }])).toBe(1);
+  });
+  it("counts words at 130 per minute plus time for visuals and code", () => {
+    const text = Array(260).fill("word").join(" ");
+    expect(readMinutes([{ type: "paragraph", text }])).toBe(2);
+    expect(
+      readMinutes([
+        { type: "paragraph", text },
+        { type: "visual", name: "WebTrio" },
+        { type: "code", language: "html", code: "<p>hi</p>" },
+        { type: "visual", name: "BoxModel" },
+      ]),
+    ).toBe(3);
   });
 });

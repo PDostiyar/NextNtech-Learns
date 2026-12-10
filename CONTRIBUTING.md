@@ -52,8 +52,8 @@ You need **Node.js 20+**, **Git**, and **Docker Desktop** (or your own PostgreSQ
 
 ```bash
 # Fork the repo on GitHub first, then:
-git clone https://github.com/<your-username>/NextNtech.git
-cd NextNtech
+git clone https://github.com/<your-username>/NextNtech-Learns.git
+cd NextNtech-Learns
 git checkout staging     # all work starts from the staging branch
 
 npm install

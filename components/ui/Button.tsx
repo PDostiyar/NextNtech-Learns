@@ -11,7 +11,7 @@ const kinds: Record<ButtonKind, string> = {
   ghost: "border-2 border-lapis bg-transparent text-lapis hover:bg-lapis/5",
   green: "bg-green text-white hover:brightness-110",
   // Uses the surrounding course color (see --course in globals.css)
-  course: "bg-course text-white hover:brightness-110",
+  course: "bg-course-solid text-on-course hover:brightness-110",
 };
 
 const sizes: Record<ButtonSize, string> = {

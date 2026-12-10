@@ -100,7 +100,7 @@ works from anywhere. Don't switch the app to MySQL without asking the maintainer
 ### Step 2 — Create the app from Git
 
 1. Choose **AI App Hosting** → **Continue**.
-2. Connect **GitHub** and pick the repository **PDostiyar/NextNtech**.
+2. Connect **GitHub** and pick the repository **PDostiyar/NextNtech-Learns**.
 3. Branch: **`main`** (the live site).
 4. Node.js version: **22** (or 20).
 5. Commands:
@@ -189,7 +189,7 @@ request**.
 1. Create a free PostgreSQL database at [neon.tech](https://neon.tech) and copy the
    connection string.
 2. At [vercel.com](https://vercel.com), sign in with GitHub → **Add New → Project** →
-   import `PDostiyar/NextNtech`.
+   import `PDostiyar/NextNtech-Learns`.
 3. Add the environment variables from section 2.
 4. Set the build command to `npx prisma migrate deploy && npm run build`.
 5. Deploy, then run `npx prisma db seed` once from your computer with `DATABASE_URL`

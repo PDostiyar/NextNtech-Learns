@@ -39,6 +39,18 @@
 @utility text-course {
   color: var(--course);
 }
+/* Course color darkened toward ink: readable as text on white (WCAG AA) */
+@utility text-course-strong {
+  color: color-mix(in srgb, var(--course) 55%, var(--color-ink));
+}
+/* Readable text on top of a course color (set --on-course via lib/course-style.ts) */
+@utility bg-course-solid {
+  /* accessible filled-button color; set by courseStyle(), falls back to the brand color */
+  background-color: var(--course-solid, var(--course));
+}
+@utility text-on-course {
+  color: var(--on-course, #fff);
+}
 @utility border-course {
   border-color: var(--course);
 }
@@ -55,6 +67,28 @@
 /* ~13% tint (demo: color + "22") — selected state */
 @utility bg-course-tint-strong {
   background-color: color-mix(in srgb, var(--course) 13%, white);
+}
+/* Course "cover": the course color fading toward ink, with a soft dot grid on top */
+@utility bg-course-cover {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.22) 1px, transparent 0),
+    linear-gradient(150deg, var(--course) 0%, color-mix(in srgb, var(--course) 55%, var(--color-ink)) 100%);
+  background-size:
+    18px 18px,
+    100% 100%;
+}
+/* Faint dot texture for light page sections */
+@utility bg-course-hero {
+  /* deep course-colored hero: white text stays ≥ 4.5:1 even for saffron/turquoise */
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--course) 55%, var(--color-ink)) 0%,
+    color-mix(in srgb, var(--course) 28%, var(--color-ink)) 100%
+  );
+}
+@utility bg-dots {
+  background-image: radial-gradient(circle at 1px 1px, rgb(14 34 88 / 0.07) 1px, transparent 0);
+  background-size: 22px 22px;
 }
 @utility shadow-course {
   box-shadow: 0 8px 20px color-mix(in srgb, var(--course) 20%, transparent);

@@ -10,7 +10,7 @@ concerns.
 
 Instead, report it privately through GitHub:
 **Security tab → "Report a vulnerability"** on this repository
-(https://github.com/PDostiyar/NextNtech/security/advisories/new).
+(https://github.com/PDostiyar/NextNtech-Learns/security/advisories/new).
 
 Please include:
 

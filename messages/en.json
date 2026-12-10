@@ -9,7 +9,8 @@
     "about": "About",
     "signin": "Sign in",
     "home": "NextNTech.org home",
-    "language": "Language"
+    "language": "Language",
+    "skip": "Skip to main content"
   },
   "home": {
     "badge": "A NON-PROFIT · FREE FOREVER · NO ADS",
@@ -28,7 +29,36 @@
     "stepAnswer": "Answer",
     "stepAnswerDesc": "3–5 questions per module — correct answers saved to your profile.",
     "stepAchieve": "Achieve",
-    "stepAchieveDesc": "Streaks, daily goals, and a named certificate per course."
+    "stepAchieveDesc": "Streaks, daily goals, and a named certificate per course.",
+    "trustLabel": "What you get",
+    "trustFree": "Free forever",
+    "trustAds": "No ads, no trackers",
+    "trustOrder": "Any course, any order",
+    "trustLanguages": "English · دری · پښتو",
+    "statsLabel": "NextNTech.org in numbers",
+    "statCourses": "{count, plural, one {course} other {courses}}",
+    "statModules": "{count, plural, one {module} other {modules}}",
+    "statLessons": "{count, plural, one {lesson ready} other {lessons ready}}",
+    "statCost": "cost to learn",
+    "quickTitle": "New to coding?",
+    "quickBody": "Start with the very first lesson. It takes about {min} minutes and you only need a browser.",
+    "quickCta": "Start your first lesson",
+    "quickFrom": "From {course}",
+    "safetyEyebrow": "For parents and teachers",
+    "safetyTitle": "Safe for kids. Clear for parents.",
+    "safetySub": "We keep NextNTech.org simple and honest, so you can say yes with confidence.",
+    "safeAdsTitle": "No ads, no trackers",
+    "safeAdsDesc": "No advertising and no third-party tracking scripts, ever.",
+    "safeDataTitle": "Minimal data",
+    "safeDataDesc": "We only keep what is needed to save progress: name, email, birth year, language.",
+    "safeOpenTitle": "Open source",
+    "safeOpenDesc": "Every line of code is public on GitHub, so anyone can check how it works.",
+    "safeFreeTitle": "No paywall",
+    "safeFreeDesc": "No payment or subscription will ever stand between a learner and a lesson.",
+    "safetyMore": "Read about our mission",
+    "ctaTitle": "Ready to build something?",
+    "ctaBody": "Pick any course and start in less than a minute. Reading lessons needs no account.",
+    "ctaBrowse": "Browse all courses"
   },
   "common": {
     "allCourses": "All courses",
@@ -36,12 +66,25 @@
     "start": "Start",
     "review": "Review",
     "coming": "Coming soon",
-    "back": "←"
+    "back": "←",
+    "home": "Home",
+    "breadcrumb": "Breadcrumb",
+    "free": "Free",
+    "noSignup": "No sign-up needed to read"
   },
   "course": {
     "module": "Module {n}",
     "moduleReady": "Lesson + video + audio + practice + quiz",
-    "lessons": "{count, plural, one {# lesson} other {# lessons}}"
+    "lessons": "{count, plural, one {# lesson} other {# lessons}}",
+    "startFirst": "Start the first lesson",
+    "pathLabel": "Course facts",
+    "modulesCount": "{count, plural, one {# module} other {# modules}}",
+    "readyCount": "{count} ready to learn",
+    "free": "Free · no sign-up to read",
+    "syllabus": "What you will learn",
+    "openLesson": "Open lesson",
+    "startModule": "Start {module}",
+    "metaDescription": "{summary} Free, ad-free lessons for kids with visuals, practice and quizzes."
   },
   "lesson": {
     "eyebrow": "MODULE {n}",
@@ -53,7 +96,16 @@
     "video": "Watch video",
     "man": "Man's voice",
     "woman": "Woman's voice",
-    "practiceSoon": "The practice playground, video, audio and quiz for this lesson are being built — they arrive in the next update."
+    "practiceSoon": "The practice playground, video, audio and quiz for this lesson are being built — they arrive in the next update.",
+    "position": "Lesson {n} of {total}",
+    "readTime": "{min} min read",
+    "prev": "Previous",
+    "next": "Next",
+    "pager": "Lesson navigation",
+    "lastOne": "That's the last ready lesson in this course for now.",
+    "backToCourse": "Back to the course",
+    "exploreMore": "Explore other courses",
+    "metaDescription": "A free lesson from {course} on NextNTech.org: short text, visuals and practice for young learners."
   },
   "progress": {
     "title": "My progress",
@@ -72,7 +124,14 @@
     "p2": "NextNTech.org is a non-profit learning platform. Every course — from your first HTML tag to full-stack development, Python, mobile apps and your first freelance job — is free, forever.",
     "p3": "We teach with simple text, memorable visuals, hands-on practice, and short quizzes. Your progress, streaks, correct answers and certificates are saved to your free account.",
     "shareTitle": "Know a curious kid?",
-    "shareButton": "Share NextNTech.org"
+    "shareButton": "Share NextNTech.org",
+    "promiseTitle": "Our promise",
+    "contributeTitle": "Help us build it",
+    "contributeBody": "NextNTech.org is open source. Teachers, translators, designers and developers can all help: fix a typo, translate a lesson or add a feature.",
+    "contributeCta": "How to contribute",
+    "startTitle": "Start learning today",
+    "startCta": "Browse all courses",
+    "metaDescription": "Why NextNTech.org exists: free, non-profit, ad-free coding lessons for kids in English, Dari and Pashto."
   },
   "share": {
     "title": "Invite others to NextNTech.org",
@@ -87,10 +146,52 @@
     "textInstagram": "Free coding school in your pocket 📱 NextNTech.org — learn front-end, back-end & Python with simple lessons, visuals and quizzes. Free forever. Link: {url} #NextNTech #CodingForKids"
   },
   "footer": {
-    "tagline": "NextNTech.org — a non-profit. Free forever, for every curious mind."
+    "tagline": "NextNTech.org — a non-profit. Free forever, for every curious mind.",
+    "promiseLabel": "Our promise",
+    "promiseFree": "Free forever",
+    "promiseAds": "No ads",
+    "promiseTrackers": "No trackers",
+    "learn": "Learn",
+    "project": "Project",
+    "contribute": "Contribute",
+    "conduct": "Code of conduct",
+    "safety": "Safety & security",
+    "openSource": "Open source on GitHub",
+    "languages": "Languages",
+    "rights": "© {year} NextNTech.org · A non-profit project",
+    "license": "Made with care for young learners everywhere."
   },
   "notFound": {
     "title": "This page wandered off 🧭",
     "body": "We couldn't find that page. Pick a course and keep learning!"
+  },
+  "catalog": {
+    "eyebrow": "Six free paths · start anywhere",
+    "title": "Find the thing you want to build next.",
+    "sub": "Search every course by topic or skill. Each one is free, open in any order, and works on your phone.",
+    "searchLabel": "Search courses",
+    "searchPlaceholder": "Search courses or skills — try “Python” or “SQL”",
+    "filterLabel": "Filter by path",
+    "all": "All",
+    "anywhere": "No required order",
+    "showing": "Showing {shown} of {total} courses",
+    "emptyTitle": "No course matches that yet",
+    "emptyBody": "Try another word, or clear the filters to see every path.",
+    "clear": "Clear filters",
+    "free": "Free forever",
+    "modulesReady": "{ready} of {total} modules ready",
+    "lastOpened": "Last opened",
+    "cost": "Cost",
+    "freeValue": "Free",
+    "forever": "/ forever",
+    "paths": {
+      "frontend": "Front-End",
+      "backend": "Back-End",
+      "fullstack": "Full-Stack",
+      "python": "Python",
+      "mobile": "Mobile",
+      "career": "Careers"
+    },
+    "metaDescription": "Six free coding courses for kids: front-end, back-end, full-stack, Python, mobile apps and careers. Start anywhere."
   }
 }
