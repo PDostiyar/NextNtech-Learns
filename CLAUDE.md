@@ -6,13 +6,13 @@
 
 ```text
 Project name:        NextNTech.org
-GitHub repo:         PDostiyar/NextNtech  (PUBLIC — never commit secrets, server paths,
+GitHub repo:         PDostiyar/NextNtech-Learns  (PUBLIC — never commit secrets, server paths,
                      usernames, emails or internal hostnames)
 Project type:        Next.js/Node.js
 Tech stack:          Next.js 15 + React 19 + TypeScript + Tailwind CSS v4 + Prisma 6 + next-intl
 Database:            PostgreSQL (cPanel) — one database per environment
 Production URL:      https://nextntech.org          ← deploys branch `main`
-Staging URL:         https://stage.nextntech.org    ← deploys branch `staging`
+Staging URL:         https://stage.nextntech.org    ← deploys branch `stage`
 Hosting:             cPanel (AI App Hosting / Node.js apps, PostgreSQL, Git Version Control, Terminal)
 Secrets needed:      DATABASE_URL
 Config (not secret): NEXT_PUBLIC_SITE_URL
@@ -22,8 +22,10 @@ Later phases:        AUTH_SECRET, AUTH_GOOGLE_ID, AUTH_GOOGLE_SECRET, AUTH_FACEB
                      AUTH_MICROSOFT_ENTRA_ID_ISSUER, RESEND_API_KEY, BLOB_READ_WRITE_TOKEN
 ```
 
-**Repo notes:** the working branch is **`staging`** (the default branch; renamed from `stage`
-on 2026-09-29). The staging site is `stage.nextntech.org`. Unlike the workflow's default,
+**Repo notes:** the repo was renamed from `PDostiyar/NextNtech` to `PDostiyar/NextNtech-Learns`
+(2026-12). The working branch is **`stage`** (the default branch; it replaces `staging`, which
+was removed in 2026-12). Wherever the shared workflow below says `staging` (the branch), read
+`stage` in this repo. The staging site is `stage.nextntech.org`. Unlike the workflow's default,
 this repo is **public** and open to community contributions (see CONTRIBUTING.md).
 
 ## Mission
@@ -43,12 +45,12 @@ Principle: no payment, subscription, or paywall ever stands between a learner an
 Where this CLAUDE.md and the docs disagree, THIS FILE WINS (it contains later decisions).
 
 ## Repository & branching
-- GitHub repo already exists: PDostiyar/NextNtech. Do not create a new repo; push to it.
-- `staging` is the integration branch: all work (yours and community contributions) is
-  branched from `staging` and merged back via pull request into `staging`.
+- GitHub repo already exists: PDostiyar/NextNtech-Learns. Do not create a new repo; push to it.
+- `stage` is the integration branch: all work (yours and community contributions) is
+  branched from `stage` and merged back via pull request into `stage`.
 - `main` is production and protected. It only receives release pull requests from
-  `staging` after testing and the maintainer's approval. Never target `main` directly.
-- After a `staging` → `main` merge, fast-forward `staging` to `main` so both point at the same commit.
+  `stage` after testing and the maintainer's approval. Never target `main` directly.
+- After a `stage` → `main` merge, fast-forward `stage` to `main` so both point at the same commit.
 
 ## Tech stack (decided)
 - Next.js 15, App Router, TypeScript (strict), React Server Components by default

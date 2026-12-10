@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
-const CONTRIBUTING = "https://github.com/PDostiyar/NextNtech/blob/staging/CONTRIBUTING.md";
+const CONTRIBUTING = "https://github.com/PDostiyar/NextNtech-Learns/blob/stage/CONTRIBUTING.md";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;

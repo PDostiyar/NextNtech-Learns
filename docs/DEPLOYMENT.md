@@ -18,8 +18,8 @@ The repository includes a ready-made setup (`.devcontainer/`) that installs ever
 creates a database, loads the courses, and starts the site.
 
 1. On GitHub, open the repository and switch to the branch you want to preview
-   (`staging` to test new work, `main` for what's live).
-2. Click the green **Code** button → **Codespaces** tab → **Create codespace on staging**.
+   (`stage` to test new work, `main` for what's live).
+2. Click the green **Code** button → **Codespaces** tab → **Create codespace on stage**.
 3. Wait 3–5 minutes the first time. When the terminal says **"Ready"**, the site starts
    automatically and a browser tab opens. (If not: open the **Ports** tab and click the
    globe icon next to port **3000**.)
@@ -100,7 +100,7 @@ works from anywhere. Don't switch the app to MySQL without asking the maintainer
 ### Step 2 — Create the app from Git
 
 1. Choose **AI App Hosting** → **Continue**.
-2. Connect **GitHub** and pick the repository **PDostiyar/NextNtech**.
+2. Connect **GitHub** and pick the repository **PDostiyar/NextNtech-Learns**.
 3. Branch: **`main`** (the live site).
 4. Node.js version: **22** (or 20).
 5. Commands:
@@ -126,12 +126,12 @@ Open your domain — you should see the home page with all six courses. 🎉
 
 Repeat Step 2 to create a **second app**:
 
-- Branch: **`staging`**
+- Branch: **`stage`**
 - Domain: a subdomain such as `stage.nextntech.org`
 - Its **own separate database** (never share the live database with staging)
 - `NEXT_PUBLIC_SITE_URL=https://stage.nextntech.org`
 
-Now the flow matches our branches: new work lands on `staging` → test it on
+Now the flow matches our branches: new work lands on `stage` → test it on
 `stage.nextntech.org` → release to `main` → live on `nextntech.org`.
 
 ### Updating the site
@@ -189,13 +189,13 @@ request**.
 1. Create a free PostgreSQL database at [neon.tech](https://neon.tech) and copy the
    connection string.
 2. At [vercel.com](https://vercel.com), sign in with GitHub → **Add New → Project** →
-   import `PDostiyar/NextNtech`.
+   import `PDostiyar/NextNtech-Learns`.
 3. Add the environment variables from section 2.
 4. Set the build command to `npx prisma migrate deploy && npm run build`.
 5. Deploy, then run `npx prisma db seed` once from your computer with `DATABASE_URL`
    pointing at the Neon database.
 6. Settings → Domains → add `nextntech.org`. Set the **Production Branch** to `main`;
-   pushes to `staging` get their own preview address.
+   pushes to `stage` get their own preview address.
 
 A full, step-by-step deployment guide (login providers, email, backups) is part of build
 Phase 6.

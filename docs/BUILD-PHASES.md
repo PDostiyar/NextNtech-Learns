@@ -58,7 +58,7 @@ which is the approved design. Then do Phase 1:
    published lessons).
 8. README.md with local setup steps. .env.example.
 9. Initialize git, create a private GitHub repo named "nextntech" using gh, commit, and push.
-   (Already done: the repo is PDostiyar/NextNtech — just commit and push.)
+   (Already done: the repo is PDostiyar/NextNtech-Learns — just commit and push.)
 
 Stop when `docker compose up -d && npx prisma migrate dev && npx prisma db seed &&
 npm run dev` shows the home, courses, and course pages working in all three

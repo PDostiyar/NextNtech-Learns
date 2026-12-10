@@ -83,7 +83,7 @@ export default async function HomePage({ params }: Props) {
             logo: `${siteUrl()}/apple-icon`,
             description: tm("description"),
             nonprofitStatus: "Nonprofit",
-            sameAs: ["https://github.com/PDostiyar/NextNtech"],
+            sameAs: ["https://github.com/PDostiyar/NextNtech-Learns"],
           },
           {
             "@context": "https://schema.org",

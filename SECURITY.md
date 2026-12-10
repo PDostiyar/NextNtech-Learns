@@ -10,7 +10,7 @@ concerns.
 
 Instead, report it privately through GitHub:
 **Security tab → "Report a vulnerability"** on this repository
-(https://github.com/PDostiyar/NextNtech/security/advisories/new).
+(https://github.com/PDostiyar/NextNtech-Learns/security/advisories/new).
 
 Please include:
 
@@ -34,4 +34,4 @@ it's fixed (unless you'd rather stay anonymous).
 ## Supported versions
 
 Only the latest version on the `main` branch (the live site) is supported. Fixes are made
-on `staging` first and released to `main`.
+on `stage` first and released to `main`.
