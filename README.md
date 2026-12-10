@@ -8,7 +8,7 @@ repo is public and open to community contributors.
 | Environment | URL                                                                                    | Git branch | Hosting                               |
 | ----------- | -------------------------------------------------------------------------------------- | ---------- | ------------------------------------- |
 | Production  | https://nextntech.org                                                                  | `main`     | cPanel → Node.js app (AI App Hosting) |
-| Staging     | https://stage.nextntech.org                                                            | `stage`    | cPanel → Node.js app (AI App Hosting) |
+| Staging     | https://stage.nextntech.org                                                            | `staging`  | cPanel → Node.js app (AI App Hosting) |
 | Repo        | [github.com/PDostiyar/NextNtech-Learns](https://github.com/PDostiyar/NextNtech-Learns) | –          | public · MIT                          |
 
 ### Overview
@@ -19,21 +19,21 @@ The website of NextNTech.org (nextntech.org), built with Next.js 15, React 19, T
 Tailwind CSS v4, next-intl, Prisma and PostgreSQL. Hosted sites aren't live yet. Build
 progress: Phase 1 of 6 done ([`docs/BUILD-PHASES.md`](docs/BUILD-PHASES.md)).
 
-## 1. Workflow: stage → production
+## 1. Workflow: staging → production
 
 ```text
  AI chat (Claude Code), contributor PR,       GitHub Codespaces
  or a manual edit                             (quick preview only)
             │                                      │
             ▼                                      ▼
-   ┌──────────────── GitHub branch: stage ──────────────────┐
+   ┌──────────────── GitHub branch: staging ────────────────┐
    └───────────────────────────┬────────────────────────────┘
                                │ deploy (pull + build)
                                ▼
         STAGING: https://stage.nextntech.org · staging database
                                │  owner reviews and approves
                                ▼
-          Pull Request: stage → main  (CI must be green)
+          Pull Request: staging → main  (CI must be green)
                                │ merge
                                ▼
    ┌───────────────── GitHub branch: main ──────────────────┐
@@ -43,9 +43,9 @@ progress: Phase 1 of 6 done ([`docs/BUILD-PHASES.md`](docs/BUILD-PHASES.md)).
         PRODUCTION: https://nextntech.org · production database
 ```
 
-- `stage` is the default and working branch; `main` only changes via a reviewed PR from
-  `stage`. After each release, `stage` is fast-forwarded to `main`.
-- Contributors fork and open PRs into `stage` — see [CONTRIBUTING.md](CONTRIBUTING.md).
+- `staging` is the default and working branch; `main` only changes via a reviewed PR from
+  `staging`. After each release, `staging` is fast-forwarded to `main`.
+- Contributors fork and open PRs into `staging` — see [CONTRIBUTING.md](CONTRIBUTING.md).
 - Full rules: [`docs/AI-WORKFLOW-PROMPT.md`](docs/AI-WORKFLOW-PROMPT.md).
 
 ## 2. Tech stack
@@ -142,7 +142,7 @@ Do staging first, then production. Details: [docs/DEPLOYMENT.md](docs/DEPLOYMENT
 - **One-time:** create the `stage.nextntech.org` subdomain → AutoSSL for both domains → one
   PostgreSQL database + user (ALL PRIVILEGES) per environment.
 - **App:** cPanel → **AI App Hosting** → domain → repo `PDostiyar/NextNtech-Learns`, branch
-  `stage` or `main`, Node 22. Install `npm ci` · Build `npx prisma migrate deploy && npm run build`
+  `staging` or `main`, Node 22. Install `npm ci` · Build `npx prisma migrate deploy && npm run build`
   · Start `npm start` (or startup file `server.js`) · env vars from §4. Then run
   `npx prisma db seed` once.
 - **Update after a merge:** Redeploy (or Git Version Control → Update from Remote, rebuild,
@@ -153,7 +153,7 @@ Do staging first, then production. Details: [docs/DEPLOYMENT.md](docs/DEPLOYMENT
 
 ## 6. Preview in GitHub Codespaces
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/PDostiyar/NextNtech-Learns?ref=stage)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/PDostiyar/NextNtech-Learns?ref=staging)
 — sets up its own database, loads the courses and opens port 3000 in about 3–5 minutes.
 It stops after ~30 min idle and is deleted after 30 days; use staging as the real preview.
 
@@ -232,7 +232,7 @@ middleware.ts        language routing · server.js  cPanel startup · docker-com
 | Add a page          | `app/[locale]/<name>/page.tsx`, text in `messages/*`, links via `@/i18n/navigation`          |
 | Change the database | `prisma/schema.prisma` → `npx prisma migrate dev --name <what>`, commit the migration        |
 
-Then run the checks, look at it in en/fa/ps at phone width, and open a PR into `stage`.
+Then run the checks, look at it in en/fa/ps at phone width, and open a PR into `staging`.
 Step-by-step guides: [CONTRIBUTING.md](CONTRIBUTING.md). Conduct and security:
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md).
 
@@ -241,7 +241,7 @@ Step-by-step guides: [CONTRIBUTING.md](CONTRIBUTING.md). Conduct and security:
 [`CLAUDE.md`](CLAUDE.md) holds the project facts and imports
 [`docs/AI-WORKFLOW-PROMPT.md`](docs/AI-WORKFLOW-PROMPT.md), so Claude Code follows the
 workflow automatically. Ask in plain language (or say "Phase 2" for the next build phase);
-the AI works on `stage`, runs the checks, updates this README and tells you what to check
+the AI works on `staging`, runs the checks, updates this README and tells you what to check
 on stage.nextntech.org. It only merges into `main` after your OK.
 
 ## 12. Database
@@ -256,10 +256,10 @@ collected yet.
 
 ## 13. Testing checklist
 
-Before merging `stage` → `main`:
+Before merging `staging` → `main`:
 
 - [ ] CI green on the PR
-- [ ] stage.nextntech.org deployed from the latest `stage` commit
+- [ ] stage.nextntech.org deployed from the latest `staging` commit
 - [ ] Home, Courses, a course, a lesson and About work in en, fa and ps (RTL correct)
 - [ ] Phone width (375px): nothing cut off, no sideways scrolling
 - [ ] Language switcher and "Invite a friend" work

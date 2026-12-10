@@ -45,7 +45,7 @@ maintainer will turn it into code.
 ## 3. Set up your computer
 
 > **Don't want to install anything?** Open the repo in **GitHub Codespaces** (green **Code**
-> button → **Codespaces** → **Create codespace on stage**). Everything below is done for
+> button → **Codespaces** → **Create codespace on staging**). Everything below is done for
 > you automatically. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#1-quick-temporary-preview-github-codespaces).
 
 You need **Node.js 20+**, **Git**, and **Docker Desktop** (or your own PostgreSQL 16).
@@ -54,7 +54,7 @@ You need **Node.js 20+**, **Git**, and **Docker Desktop** (or your own PostgreSQ
 # Fork the repo on GitHub first, then:
 git clone https://github.com/<your-username>/NextNtech-Learns.git
 cd NextNtech-Learns
-git checkout stage       # all work starts from the stage branch
+git checkout staging     # all work starts from the staging branch
 
 npm install
 cp .env.example .env     # then fill in the values (see below)
@@ -81,21 +81,21 @@ else is using port 5432 or 3000.
 
 We use two long-lived branches:
 
-| Branch  | Purpose                                           | Who merges into it                                   |
-| ------- | ------------------------------------------------- | ---------------------------------------------------- |
-| `stage` | Where all new work lands and gets tested together | Maintainers, after review                            |
-| `main`  | The live website — only tested, approved releases | Maintainers, via a release pull request from `stage` |
+| Branch    | Purpose                                           | Who merges into it                                     |
+| --------- | ------------------------------------------------- | ------------------------------------------------------ |
+| `staging` | Where all new work lands and gets tested together | Maintainers, after review                              |
+| `main`    | The live website — only tested, approved releases | Maintainers, via a release pull request from `staging` |
 
-**Always branch from `stage` and open your pull request against `stage`** — never against
+**Always branch from `staging` and open your pull request against `staging`** — never against
 `main`.
 
 ```
-your-branch ──PR──▶ stage ──(tested, approved release PR)──▶ main ──▶ nextntech.org
+your-branch ──PR──▶ staging ──(tested, approved release PR)──▶ main ──▶ nextntech.org
 ```
 
 1. **Find or open an issue** describing what you'll do. Comment "I'd like to work on this"
    so others know.
-2. **Create a branch** from `stage` with a short, descriptive name:
+2. **Create a branch** from `staging` with a short, descriptive name:
    `lesson/python-loops`, `fix/nav-overflow-mobile`, `i18n/pashto-review`.
 3. **Make your change.** Keep each pull request focused on one thing.
 4. **Run the checks** — the same ones CI runs:
@@ -109,7 +109,7 @@ your-branch ──PR──▶ stage ──(tested, approved release PR)──▶
    (375px) and desktop.
 6. **Commit** with a clear message saying what changed and why, e.g.
    `Add Python lesson: loops with for and while`.
-7. **Open a pull request** against `stage` and fill in the template. Include screenshots for
+7. **Open a pull request** against `staging` and fill in the template. Include screenshots for
    anything visual.
 8. A maintainer will review. Small follow-up changes are normal — they're part of making
    lessons great for kids.

@@ -58,17 +58,17 @@ export async function Footer() {
               </Link>
             </li>
             <li>
-              <a href={`${REPO}/blob/stage/CONTRIBUTING.md`} className={linkClass}>
+              <a href={`${REPO}/blob/staging/CONTRIBUTING.md`} className={linkClass}>
                 {t("contribute")}
               </a>
             </li>
             <li>
-              <a href={`${REPO}/blob/stage/CODE_OF_CONDUCT.md`} className={linkClass}>
+              <a href={`${REPO}/blob/staging/CODE_OF_CONDUCT.md`} className={linkClass}>
                 {t("conduct")}
               </a>
             </li>
             <li>
-              <a href={`${REPO}/blob/stage/SECURITY.md`} className={linkClass}>
+              <a href={`${REPO}/blob/staging/SECURITY.md`} className={linkClass}>
                 {t("safety")}
               </a>
             </li>
