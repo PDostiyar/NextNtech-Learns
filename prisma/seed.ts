@@ -2,23 +2,32 @@
  * Seeds all six courses, every module from the curriculum outline, and the 14
  * fully written demo lessons (with quiz questions).
  *
- * Idempotent: re-running updates content in place by slug. It never deletes
- * learner data — quiz questions are matched by (lesson, order) and updated.
+ * Default: only ADDS what is missing (matched by slug; quiz questions by lesson + order).
+ * Existing rows are left exactly as they are, so it is safe on every deploy and never
+ * overwrites edits made in the database. It never deletes anything.
+ *
+ * `npx prisma db seed -- --update` also rewrites existing content from content/*.ts
+ * (use it deliberately, after changing lesson files).
  */
 import { PrismaClient } from "@prisma/client";
 import { curriculum } from "../content/curriculum";
+import { migrationDatabaseUrl } from "../lib/database-url";
 import { lessonBody, playgroundConfig } from "../lib/lesson-blocks";
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({ datasourceUrl: migrationDatabaseUrl() });
+const UPDATE = process.argv.includes("--update");
 
 async function main() {
   let lessonCount = 0;
   let questionCount = 0;
+  let addedQuestions = 0;
 
   for (const [ci, c] of curriculum.entries()) {
     const course = await prisma.course.upsert({
       where: { slug: c.slug },
-      update: { key: c.key, title: c.title, summary: c.summary, emoji: c.emoji, color: c.color, order: ci },
+      update: UPDATE
+        ? { key: c.key, title: c.title, summary: c.summary, emoji: c.emoji, color: c.color, order: ci }
+        : {},
       create: {
         slug: c.slug,
         key: c.key,
@@ -33,7 +42,7 @@ async function main() {
     for (const [mi, m] of c.modules.entries()) {
       const mod = await prisma.module.upsert({
         where: { courseId_slug: { courseId: course.id, slug: m.slug } },
-        update: { title: m.title, order: mi },
+        update: UPDATE ? { title: m.title, order: mi } : {},
         create: { courseId: course.id, slug: m.slug, title: m.title, order: mi },
       });
 
@@ -56,7 +65,7 @@ async function main() {
         };
         const lesson = await prisma.lesson.upsert({
           where: { slug: l.slug },
-          update: data,
+          update: UPDATE ? data : {},
           create: { slug: l.slug, ...data },
         });
         lessonCount++;
@@ -77,8 +86,12 @@ async function main() {
             explain: q.explain,
           };
           const match = existing.find((e) => e.order === qi);
-          if (match) await prisma.quizQuestion.update({ where: { id: match.id }, data: qData });
-          else await prisma.quizQuestion.create({ data: { lessonId: lesson.id, ...qData } });
+          if (!match) {
+            await prisma.quizQuestion.create({ data: { lessonId: lesson.id, ...qData } });
+            addedQuestions++;
+          } else if (UPDATE) {
+            await prisma.quizQuestion.update({ where: { id: match.id }, data: qData });
+          }
           questionCount++;
         }
       }
@@ -86,8 +99,9 @@ async function main() {
   }
 
   console.log(
-    `Seeded ${curriculum.length} courses, ${curriculum.reduce((n, c) => n + c.modules.length, 0)} modules, ` +
-      `${lessonCount} lessons, ${questionCount} quiz questions.`,
+    `Seed (${UPDATE ? "add + update" : "add missing only"}): ${curriculum.length} courses, ` +
+      `${curriculum.reduce((n, c) => n + c.modules.length, 0)} modules, ${lessonCount} lessons, ` +
+      `${questionCount} quiz questions checked; ${addedQuestions} quiz questions added.`,
   );
 }
 

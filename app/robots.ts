@@ -1,7 +1,11 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/lib/seo";
+import { isNoindex, siteUrl } from "@/lib/seo";
+
+// Read SITE_NOINDEX when requested, not at build time.
+export const dynamic = "force-dynamic";
 
 export default function robots(): MetadataRoute.Robots {
+  if (isNoindex()) return { rules: [{ userAgent: "*", disallow: "/" }] };
   return {
     rules: [
       {
