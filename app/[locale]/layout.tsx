@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
 import { dirFor, routing } from "@/i18n/routing";
-import { alternatesFor, SITE_NAME, siteUrl } from "@/lib/seo";
+import { alternatesFor, isNoindex, SITE_NAME, siteUrl } from "@/lib/seo";
 
 const nunito = Nunito_Sans({ subsets: ["latin"], variable: "--font-nunito", display: "swap" });
 const vazirmatn = Vazirmatn({ subsets: ["arabic"], variable: "--font-vazirmatn", display: "swap" });
@@ -39,6 +39,7 @@ export async function generateMetadata({ params }: Omit<Props, "children">): Pro
     openGraph: { siteName: SITE_NAME, type: "website", title: t("title"), description: t("description") },
     twitter: { card: "summary_large_image", title: t("title"), description: t("description") },
     formatDetection: { telephone: false },
+    ...(isNoindex() ? { robots: { index: false, follow: false } } : {}),
   };
 }
 

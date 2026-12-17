@@ -127,10 +127,12 @@ npm run dev             # http://localhost:3000 → /en, /fa, /ps
 Public repo: never commit `.env`, passwords or keys. [`.env.example`](.env.example) lists
 every variable with empty values.
 
-| Variable               | Purpose                                | Secret | Where set                                           |
-| ---------------------- | -------------------------------------- | ------ | --------------------------------------------------- |
-| `DATABASE_URL`         | PostgreSQL connection                  | Yes    | cPanel app env vars (per environment), local `.env` |
-| `NEXT_PUBLIC_SITE_URL` | Public URL; baked in at **build** time | No     | cPanel app env vars, local `.env`                   |
+| Variable                                          | Purpose                                  | Secret | Where set                                           |
+| ------------------------------------------------- | ---------------------------------------- | ------ | --------------------------------------------------- |
+| `DATABASE_URL`                                    | PostgreSQL connection                    | Yes    | cPanel app env vars (per environment), local `.env` |
+| `NEXT_PUBLIC_SITE_URL`                            | Public URL; baked in at **build** time   | No     | cPanel app env vars, local `.env`                   |
+| `SITE_NOINDEX`                                    | `1` hides a test copy from search        | No     | Vercel test app only                                |
+| `POSTGRES_PRISMA_URL`, `POSTGRES_URL_NON_POOLING` | Used instead of `DATABASE_URL` on Vercel | Yes    | Added by Vercel's Supabase integration              |
 
 Later phases (empty for now): `AUTH_*` providers and `RESEND_API_KEY` (Phase 3),
 `BLOB_READ_WRITE_TOKEN` (Phase 4). CI and Codespaces use throwaway database values.
@@ -144,12 +146,19 @@ Do staging first, then production. Details: [docs/DEPLOYMENT.md](docs/DEPLOYMENT
 - **App:** cPanel → **AI App Hosting** → domain → repo `PDostiyar/NextNtech-Learns`, branch
   `staging` or `main`, Node 22. Install `npm ci` · Build `npx prisma migrate deploy && npm run build`
   · Start `npm start` (or startup file `server.js`) · env vars from §4. Then run
-  `npx prisma db seed` once.
+  `npx prisma db seed` once (it only adds missing rows; `-- --update` also rewrites existing
+  lesson content from `content/`).
 - **Update after a merge:** Redeploy (or Git Version Control → Update from Remote, rebuild,
   Restart). Back up first if the release has a migration:
   `pg_dump "$DATABASE_URL" > backup-$(date +%F).sql`.
 - **Rollback:** revert the release PR on GitHub and redeploy; restore the backup with
   `psql` only if a migration damaged data.
+- **Second test app (Vercel + Supabase):** Vercel project `learns` (team next-ntech) builds from
+  GitHub with `npm run vercel-build` ([`vercel.json`](vercel.json) →
+  [`scripts/vercel-build.ts`](scripts/vercel-build.ts)). Connect Supabase under the project's
+  **Storage** tab; the app reads the integration's variables itself
+  ([`lib/database-url.ts`](lib/database-url.ts)). Migrations and the add-only seed run only for
+  production deploys and `main`/`staging` builds; other preview builds never touch the database.
 
 ## 6. Preview in GitHub Codespaces
 
@@ -250,7 +259,9 @@ PostgreSQL 16 via Prisma 6. Tables: `Course`, `Module`, `Lesson`, `LessonTransla
 `QuizQuestion`, `QuizQuestionTranslation`, `User`, `Account`, `Session`,
 `VerificationToken`, `QuizAnswer`, `Progress`, `Streak`, `Certificate`. Migrations are in
 `prisma/migrations/` (hosting runs `prisma migrate deploy` in the build, staging first).
-The seed is idempotent and never deletes learner data. Back up before production
+The seed only adds missing rows (never overwrites or deletes). On Supabase, a migration
+revokes the Data API's default `anon`/`authenticated` grants, since the app uses only Prisma
+(it does nothing on databases without those roles). Back up before production
 migrations; browse with `npm run db:studio` or cPanel phpPgAdmin. No learner data is
 collected yet.
 
