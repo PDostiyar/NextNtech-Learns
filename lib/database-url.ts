@@ -46,17 +46,32 @@ export function migrationDatabaseUrl(env: Env = process.env): string | undefined
  * Vercel builds that may change the database: production deployments and builds of the
  * long-lived branches (main = production, staging = staging). Preview builds of any other
  * branch never migrate or seed, because they share the Preview database.
+ *
+ * - Production must have a database: `required` makes the build fail loudly without one.
+ * - A main/staging preview build migrates when its environment has a database, and otherwise
+ *   skips with a warning (e.g. Supabase synced its variables to Production only).
  */
 export const MIGRATING_BRANCHES = ["main", "staging"] as const;
 
-export function shouldMigrateOnBuild(env: Env = process.env): { migrate: boolean; reason: string } {
+export type BuildDbPlan = { migrate: boolean; required: boolean; reason: string };
+
+export function shouldMigrateOnBuild(env: Env = process.env): BuildDbPlan {
   const branch = env.VERCEL_GIT_COMMIT_REF ?? "";
-  if (env.VERCEL_ENV === "production") return { migrate: true, reason: "production deployment" };
+  if (env.VERCEL_ENV === "production") {
+    return { migrate: true, required: true, reason: "production deployment" };
+  }
   if ((MIGRATING_BRANCHES as readonly string[]).includes(branch)) {
-    return { migrate: true, reason: `build of the ${branch} branch` };
+    return migrationDatabaseUrl(env)
+      ? { migrate: true, required: false, reason: `build of the ${branch} branch` }
+      : {
+          migrate: false,
+          required: false,
+          reason: `build of the ${branch} branch, but this Vercel environment has no database variables`,
+        };
   }
   return {
     migrate: false,
+    required: false,
     reason: branch ? `preview build of branch "${branch}"` : "not a Vercel production/main/staging build",
   };
 }

@@ -39,21 +39,35 @@ describe("migrationDatabaseUrl", () => {
   });
 });
 
+const db = { POSTGRES_URL_NON_POOLING: session };
+
 describe("shouldMigrateOnBuild", () => {
+  it("requires a database for production deployments", () => {
+    expect(shouldMigrateOnBuild({ VERCEL_ENV: "production" })).toMatchObject({
+      migrate: true,
+      required: true,
+    });
+  });
+  it("skips (without failing) a staging build whose environment has no database", () => {
+    expect(shouldMigrateOnBuild({ VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_REF: "staging" })).toMatchObject({
+      migrate: false,
+      required: false,
+    });
+  });
   it("migrates production deployments and main/staging builds", () => {
     expect(shouldMigrateOnBuild({ VERCEL_ENV: "production", VERCEL_GIT_COMMIT_REF: "main" }).migrate).toBe(
       true,
     );
-    expect(shouldMigrateOnBuild({ VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_REF: "staging" }).migrate).toBe(
-      true,
-    );
+    expect(
+      shouldMigrateOnBuild({ ...db, VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_REF: "staging" }).migrate,
+    ).toBe(true);
   });
   it("never migrates preview builds of other branches", () => {
-    expect(shouldMigrateOnBuild({ VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_REF: "feature/x" }).migrate).toBe(
-      false,
-    );
     expect(
-      shouldMigrateOnBuild({ VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_REF: "staging-old" }).migrate,
+      shouldMigrateOnBuild({ ...db, VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_REF: "feature/x" }).migrate,
+    ).toBe(false);
+    expect(
+      shouldMigrateOnBuild({ ...db, VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_REF: "staging-old" }).migrate,
     ).toBe(false);
     expect(shouldMigrateOnBuild({}).migrate).toBe(false);
   });
