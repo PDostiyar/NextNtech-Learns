@@ -157,8 +157,9 @@ Do staging first, then production. Details: [docs/DEPLOYMENT.md](docs/DEPLOYMENT
   GitHub with `npm run vercel-build` ([`vercel.json`](vercel.json) →
   [`scripts/vercel-build.ts`](scripts/vercel-build.ts)). Connect Supabase under the project's
   **Storage** tab; the app reads the integration's variables itself
-  ([`lib/database-url.ts`](lib/database-url.ts)). Migrations and the add-only seed run only for
-  production deploys and `main`/`staging` builds; other preview builds never touch the database.
+  ([`lib/database-url.ts`](lib/database-url.ts)). Migrations and the add-only seed run for
+  production deploys (a database is required) and for `main`/`staging` builds when that Vercel
+  environment has a database; other preview builds never touch the database.
 
 ## 6. Preview in GitHub Codespaces
 
