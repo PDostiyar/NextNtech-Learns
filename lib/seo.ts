@@ -1,9 +1,23 @@
 import type { Metadata } from "next";
 import { routing, type Locale } from "@/i18n/routing";
 
-/** Public base URL (no trailing slash). Set NEXT_PUBLIC_SITE_URL per environment. */
+/**
+ * Public base URL (no trailing slash). Set NEXT_PUBLIC_SITE_URL per environment; on Vercel it
+ * falls back to the deployment's own address (production domain, else the preview URL).
+ */
 export function siteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  const env = process.env;
+  const vercel =
+    env.VERCEL_ENV === "production" && env.VERCEL_PROJECT_PRODUCTION_URL
+      ? env.VERCEL_PROJECT_PRODUCTION_URL
+      : env.VERCEL_URL;
+  const url = env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : "http://localhost:3000");
+  return url.replace(/\/$/, "");
+}
+
+/** SITE_NOINDEX=1 keeps a test copy (e.g. the Vercel test app) out of search engines. */
+export function isNoindex() {
+  return process.env.SITE_NOINDEX === "1" || process.env.SITE_NOINDEX === "true";
 }
 
 export const SITE_NAME = "NextNTech.org";
